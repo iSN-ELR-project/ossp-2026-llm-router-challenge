@@ -58,3 +58,16 @@ path = [
 precedence = "override"
 SPDX-FileCopyrightText = "Copyright 2026 SK TELECOM CO., LTD."
 SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = [
+  "docs/team/README.md",
+  "docs/team/DECISION_PROTOCOL.md",
+  "docs/team/CHALLENGE-MASTER.md",
+  "docs/team/01-challenge-overview.md",
+  "docs/team/02-requirements-spec.md",
+  "docs/team/03-experiments-findings.md",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Copyright 2026 iSN-ELR-project contributors"
+SPDX-License-Identifier = "Apache-2.0"

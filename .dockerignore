@@ -8,6 +8,9 @@ src/**
 src/ossp_router/**
 !src/ossp_router/__init__.py
 !src/ossp_router/cli.py
+!src/ossp_router/champion.py
+!src/ossp_router/catknap_hedge.py
+!src/ossp_router/catknap_hybrid.py
 !src/ossp_router/heuristic.py
 !src/ossp_router/image_evidence.py
 !src/ossp_router/operator_helper.py
@@ -19,6 +22,9 @@ src/ossp_router/**
 src/ossp_router/resources/**
 !src/ossp_router/resources/__init__.py
 !src/ossp_router/resources/routing-policy.v1.json
+!src/ossp_router/resources/artifact-train-p90.json
+!src/ossp_router/resources/knn-scores-dev-128.json
+!src/ossp_router/resources/champion-config.json
 !baselines/
 baselines/**
 !baselines/feature_budget.py

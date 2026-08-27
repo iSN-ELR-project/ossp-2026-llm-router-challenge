@@ -1,0 +1,13 @@
+{
+  "method": "hybrid hard-item + sparse soft-fill",
+  "router": "ourrouter/catknap_hybrid.py",
+  "tag": "hy-g2.0-m0.06-f0.90-s1.00-1.08-1.20",
+  "gamma": 2.0,
+  "min_ds": 0.06,
+  "soft_fill": 0.9,
+  "safety": "1.00,1.08,1.20",
+  "prefer_cats": "dm-math,mcq-en,cruxeval,en-other",
+  "dev880_final": "0.696647727273",
+  "artifact": "build/artifact-train-p90.json",
+  "scores": "build/knn-scores-dev-128.json"
+}
