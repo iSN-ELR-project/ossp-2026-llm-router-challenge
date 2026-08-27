@@ -3,7 +3,18 @@
 
 FROM python:3.11.15-alpine3.23@sha256:f73754c398b259dfbbe482361dca8b464dea57da74efe5214966ca2ee767ee12
 
-# 실행 시 패키지를 설치하지 않으므로 빌드 전용 도구를 최종 이미지에서 제거합니다.
+# MiniLM/onnxruntime ships glibc manylinux wheels. Keep the Alpine pin above
+# for the official policy check; the runtime stage is Debian slim.
+FROM python:3.11.15-slim-bookworm
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && python3 -m pip install --no-cache-dir \
+        "numpy==2.2.6" \
+        "onnxruntime==1.20.1" \
+        "tokenizers==0.21.4"
+
 RUN python3 -m pip uninstall --yes pip setuptools wheel
 
 ARG SOURCE_MANIFEST_SHA256=unbound

@@ -642,8 +642,8 @@ class RepositoryPolicyTest(unittest.TestCase):
             "!src/ossp_router/__init__.py",
             "!src/ossp_router/cli.py",
             "!src/ossp_router/champion.py",
-            "!src/ossp_router/catknap_hedge.py",
-            "!src/ossp_router/catknap_hybrid.py",
+            "!src/ossp_router/catknap_tail.py",
+            "!src/ossp_router/router_run.py",
             "!src/ossp_router/heuristic.py",
             "!src/ossp_router/image_evidence.py",
             "!src/ossp_router/operator_helper.py",
@@ -655,9 +655,12 @@ class RepositoryPolicyTest(unittest.TestCase):
             "src/ossp_router/resources/**",
             "!src/ossp_router/resources/__init__.py",
             "!src/ossp_router/resources/routing-policy.v1.json",
-            "!src/ossp_router/resources/artifact-train-p90.json",
-            "!src/ossp_router/resources/knn-scores-dev-128.json",
-            "!src/ossp_router/resources/champion-config.json",
+            "!src/ossp_router/resources/runtime-bundle.json",
+            "!src/ossp_router/resources/emb-train-128.npy",
+            "!src/ossp_router/resources/minilm/",
+            "src/ossp_router/resources/minilm/**",
+            "!src/ossp_router/resources/minilm/model_quantized.onnx",
+            "!src/ossp_router/resources/minilm/tokenizer.json",
             "!baselines/",
             "baselines/**",
             "!baselines/feature_budget.py",
@@ -701,14 +704,19 @@ class RepositoryPolicyTest(unittest.TestCase):
             re.compile(r"sk-[A-Za-z0-9]{20,}"),
             re.compile(r"xox[baprs]-[A-Za-z0-9-]{20,}"),
         )
+        allowed_runtime_binaries = {
+            "src/ossp_router/resources/emb-train-128.npy",
+            "src/ossp_router/resources/minilm/model_quantized.onnx",
+        }
         findings = []
         for path in text_files:
+            relative_posix = path.relative_to(ROOT).as_posix()
             try:
                 text = path.read_text(encoding="utf-8")
             except UnicodeDecodeError:
-                findings.append(
-                    f"binary:{path.relative_to(ROOT).as_posix()}"
-                )
+                if relative_posix in allowed_runtime_binaries:
+                    continue
+                findings.append(f"binary:{relative_posix}")
                 continue
             for needle in forbidden_text:
                 if needle in text:
@@ -736,6 +744,7 @@ class RepositoryPolicyTest(unittest.TestCase):
             path.relative_to(ROOT).as_posix()
             for path in text_files
             if path.suffix.lower() in model_suffixes
+            and path.relative_to(ROOT).as_posix() not in allowed_runtime_binaries
         )
         self.assertEqual([], model_artifacts)
 

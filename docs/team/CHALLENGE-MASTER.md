@@ -7,6 +7,9 @@ SPDX-License-Identifier: Apache-2.0
 
 > 공식 과제 페이지 + 공개 레포(`github.com/sktelecom/ossp-2026-llm-router-challenge`) 대조 확정판.
 > 작성 2026-08-11. 우리 실험 결론까지 통합. 미결 항목은 §9.
+>
+> **이 포크 제출본 (2026-08-27)**: 프로토타입 Gate 5 A-hedged MiniLM 런타임을 경로만 바꿔 옮겼다.
+> 파일 매핑·컨테이너·라이선스는 [04-submitted-runtime.md](./04-submitted-runtime.md).
 
 ---
 

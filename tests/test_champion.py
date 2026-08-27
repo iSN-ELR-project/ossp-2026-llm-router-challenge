@@ -16,6 +16,16 @@ from ossp_router.heuristic import episode_text
 from ossp_router.protocol import load_bundled_policy, load_input, parse_input
 
 
+def _minilm_runtime_available() -> bool:
+    try:
+        import numpy  # noqa: F401
+        import onnxruntime  # noqa: F401
+        import tokenizers  # noqa: F401
+    except ImportError:
+        return False
+    return True
+
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
@@ -81,6 +91,10 @@ class ChampionRouterTest(unittest.TestCase):
             classify("Calculate 12 + 30."),
         )
 
+    @unittest.skipUnless(
+        _minilm_runtime_available(),
+        "MiniLM runtime deps not installed",
+    )
     def test_order_does_not_change_content_decisions(self) -> None:
         reversed_batch = _rewritten(self.inputs, reverse=True)
         for tier in ("fast", "balanced", "premium"):
@@ -96,6 +110,10 @@ class ChampionRouterTest(unittest.TestCase):
                     ),
                 )
 
+    @unittest.skipUnless(
+        _minilm_runtime_available(),
+        "MiniLM runtime deps not installed",
+    )
     def test_changed_ids_do_not_change_content_decisions(self) -> None:
         changed = _rewritten(self.inputs)
         for tier in ("fast", "balanced", "premium"):
@@ -111,6 +129,10 @@ class ChampionRouterTest(unittest.TestCase):
                     ),
                 )
 
+    @unittest.skipUnless(
+        _minilm_runtime_available(),
+        "MiniLM runtime deps not installed",
+    )
     def test_router_run_is_byte_deterministic(self) -> None:
         environment = dict(os.environ)
         environment["PYTHONPATH"] = str(ROOT / "src")

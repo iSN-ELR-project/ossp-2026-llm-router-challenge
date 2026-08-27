@@ -49,3 +49,4 @@ SPDX-License-Identifier: Apache-2.0
 - [team/01-challenge-overview.md](team/01-challenge-overview.md)
 - [team/02-requirements-spec.md](team/02-requirements-spec.md)
 - [team/03-experiments-findings.md](team/03-experiments-findings.md)
+- [team/04-submitted-runtime.md](team/04-submitted-runtime.md)

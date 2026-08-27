@@ -1,39 +1,24 @@
 # SPDX-FileCopyrightText: Copyright 2026 iSN-ELR-project contributors
 # SPDX-License-Identifier: Apache-2.0
 
-"""router-run wrapper around the prototype catknap_hybrid router.
-
-Prototype files are used as-is. This module only adapts --input/--tier/--output.
-"""
+"""router-run wrapper around the prototype MiniLM runtime (router_run.py)."""
 
 from __future__ import annotations
 
 import argparse
 import json
-import sys
 import tempfile
 from pathlib import Path
 from typing import Optional, Sequence
 
-from .catknap_hedge import classify  # noqa: F401
-from .catknap_hybrid import route
-from .heuristic import write_submission_atomic
+from .catknap_tail import classify  # noqa: F401
 from .protocol import (
     TIERS,
     InputBatch,
     ProtocolError,
     RoutingPolicy,
-    load_bundled_policy,
-    load_input,
-    load_policy,
     load_submission,
 )
-
-
-_RESOURCES = Path(__file__).resolve().parent / "resources"
-_ARTIFACT = _RESOURCES / "artifact-train-p90.json"
-_SCORES = _RESOURCES / "knn-scores-dev-128.json"
-_SAFETY = {"fast": 1.00, "balanced": 1.08, "premium": 1.20}
 
 
 def _write_input(inputs: InputBatch, path: Path) -> None:
@@ -67,6 +52,8 @@ def make_submission(
     policy: RoutingPolicy,
     tier: str,
 ) -> object:
+    from . import router_run
+
     if tier not in TIERS:
         raise ProtocolError(f"알 수 없는 tier: {tier}")
     if inputs.schema_version != policy.schema_version:
@@ -74,25 +61,27 @@ def make_submission(
     with tempfile.TemporaryDirectory() as temporary:
         target = Path(temporary)
         input_path = target / "inputs.json"
+        output_path = target / "submission.json"
         _write_input(inputs, input_path)
-        route(
-            input_path,
-            _ARTIFACT,
-            target,
-            _SAFETY,
-            _SCORES,
-            min_ds=0.06,
-            soft_fill=0.90,
-            gamma=2.0,
-            prefer_cats="dm-math,mcq-en,cruxeval,en-other",
+        code = router_run.main(
+            [
+                "--input",
+                str(input_path),
+                "--tier",
+                tier,
+                "--output",
+                str(output_path),
+            ]
         )
-        return load_submission(target / f"{tier}.json")
+        if code != 0:
+            raise ProtocolError("prototype router_run failed")
+        return load_submission(output_path)
 
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="router-run",
-        description="prototype catknap_hybrid router",
+        description="prototype MiniLM catknap runtime",
     )
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--tier", choices=TIERS, required=True)
@@ -102,21 +91,11 @@ def _parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
+    from . import router_run
+
     args = _parser().parse_args(argv)
-    try:
-        inputs = load_input(args.input)
-        policy = (
-            load_policy(args.policy)
-            if args.policy is not None
-            else load_bundled_policy()
-        )
-        submission = make_submission(inputs, policy, args.tier)
-        write_submission_atomic(args.output, submission)
-    except (OSError, ProtocolError, ValueError) as exc:
-        print(f"오류: {exc}", file=sys.stderr)
-        return 2
-    print(f"OK: {args.tier} 제출 파일을 생성했습니다.")
-    return 0
+    extra = ["--input", str(args.input), "--tier", args.tier, "--output", str(args.output)]
+    return router_run.main(extra)
 
 
 if __name__ == "__main__":
