@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: Copyright 2026 iSN-ELR-project contributors
+# SPDX-License-Identifier: Apache-2.0
+
+name: ghcr-public
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ghcr-public.yml"
+
+permissions:
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set GHCR package visibility to public
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          owner="${{ github.repository_owner }}"
+          package="ossp-router"
+          api="orgs/${owner}/packages/container/${package}"
+          current="$(gh api "$api" --jq .visibility)"
+          echo "current_visibility=${current}"
+          if [ "${current}" = "public" ]; then
+            echo "already public"
+            exit 0
+          fi
+          gh api --method PATCH "$api" --field visibility=public
+          gh api "$api" --jq .visibility
