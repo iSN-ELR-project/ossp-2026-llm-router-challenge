@@ -2,7 +2,7 @@
   "schema_version": 1,
   "challenge_id": "ossp-2026-llm-router-challenge",
   "repository_url": "https://github.com/iSN-ELR-project/ossp-2026-llm-router-challenge",
-  "commit_sha": "a55ab793bb5315d5c4dd1c1ba882781e2f34655f",
-  "image_digest": "ghcr.io/isn-elr-project/ossp-router@sha256:1018aec3ce26db8e7ea9cb74cbd7eb4c7c7fceb0b0c127f2759cf4983001a61f",
+  "commit_sha": "b9c92db9c83b64a7f9435347265c7daf7af4bb3d",
+  "image_digest": "ghcr.io/isn-elr-project/ossp-router@sha256:5dbe5fdc35a7c997a5ba2051047153f661d0bb9e7422b1c1fac53e561df3ce1e",
   "primary_license": "Apache-2.0"
 }
