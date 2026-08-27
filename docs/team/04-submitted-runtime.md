@@ -17,7 +17,7 @@ SPDX-License-Identifier: Apache-2.0
 - 임베딩 시간: `--time-budget`의 80% (기본 75초). 초과 시 나머지 문항은 버킷 prior만 사용
 - Dev880 참고: 결과보고서 A-hedged ~0.688
 
-`router-run` 진입점은 `ossp_router.champion:main`이며, 실제 배차는 프로토타입 `router_run.py`와 동일하다. 저장소에 남아 있는 `catknap_hybrid.py` / `catknap_hedge.py`는 실험 잔여물이며 제출 이미지는 넣지 않는다.
+`router-run` 진입점은 `ossp_router.champion:main`이며, 실제 배차는 프로토타입 `router_run.py`와 동일하다.
 
 ## 경로 매핑
 
@@ -45,9 +45,20 @@ onnxruntime은 musl Alpine 휠이 없고 glibc manylinux 휠을 쓴다. `contain
 
 ## 모델 라이선스
 
-- 인코더: `sentence-transformers/all-MiniLM-L6-v2` 계열 int8 ONNX. Apache-2.0 공개 가중치.
-- ONNX Runtime: MIT
-- Hugging Face `tokenizers`: Apache-2.0
-- NumPy: BSD-3-Clause
+인코더는 `sentence-transformers/all-MiniLM-L6-v2`의 공개 Apache-2.0 가중치를
+int8 ONNX로 넣어 프롬프트 임베딩에만 쓴다. 업스트림:
+https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
+
+포함 파일 SHA-256:
+
+| 파일 | SHA-256 | 용도 |
+| --- | --- | --- |
+| `src/ossp_router/resources/minilm/model_quantized.onnx` | `afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1` | int8 MiniLM (22,972,370 bytes) |
+| `src/ossp_router/resources/minilm/tokenizer.json` | `754fbace50a65eb13073189fde35f561d96d630920b6a65bbf8dbadf9a4896c3` | WordPiece tokenizer, MAXLEN 128 |
+| `src/ossp_router/resources/emb-train-128.npy` | `595967994aa023806682c21052b2fe9daf5a80fd06cbac7316d83f2535f48309` | Train 1,760 이웃 임베딩 |
+| `src/ossp_router/resources/runtime-bundle.json` | `33a1d4f943258f86d4e447df35cf37cb99d8fe4845f64c834fbc34c0bacdf8a2` | 버킷 통계·kNN 메타·safety |
+
+빌드 시 설치 (실행 중 다운로드 없음): NumPy 2.2.6 (BSD-3-Clause),
+ONNX Runtime 1.20.1 (MIT), tokenizers 0.21.4 (Apache-2.0), Debian `libgomp1`.
 
 결과보고서 붙임2에는 실행 이미지에 MiniLM이 탑재되어 있다고 적는다.

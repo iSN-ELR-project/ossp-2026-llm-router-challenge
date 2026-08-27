@@ -62,3 +62,20 @@ AIME problem text is not included in this repository or release archive.
 `data/train/aime-selection.json` and `data/dev/aime-selection.json` contain
 only public source keys and expected prompt hashes. Users fetch the pinned
 public sources and materialize those prompts locally.
+
+## Runtime encoder and Python packages
+
+The submitted `linux/arm64` image embeds prompts with an int8 ONNX copy of
+[sentence-transformers/all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
+(UKP Lab / sentence-transformers, Apache-2.0). The router does not call the
+challenge LLMs. SHA-256 values of the shipped files are in
+[`docs/team/04-submitted-runtime.md`](docs/team/04-submitted-runtime.md).
+
+Build-time packages installed into the image (no download at runtime):
+
+| Package | Version | License |
+| --- | --- | --- |
+| NumPy | 2.2.6 | BSD-3-Clause |
+| ONNX Runtime | 1.20.1 | MIT |
+| Hugging Face tokenizers | 0.21.4 | Apache-2.0 |
+| libgomp1 | Debian bookworm | GCC runtime (LGPL), OS standard component |

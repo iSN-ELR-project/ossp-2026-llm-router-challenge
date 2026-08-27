@@ -17,6 +17,10 @@
 .ruff_cache/
 .venv/
 /.venv-data/
+/.venv-train/
+.serena/
+.superpowers/
+.claude/
 __pycache__/
 build/
 /data/cache/

@@ -66,7 +66,24 @@ path = [
   "docs/team/01-challenge-overview.md",
   "docs/team/02-requirements-spec.md",
   "docs/team/03-experiments-findings.md",
+  "docs/team/04-submitted-runtime.md",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "Copyright 2026 iSN-ELR-project contributors"
 SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = [
+  "src/ossp_router/resources/minilm/model_quantized.onnx",
+  "src/ossp_router/resources/minilm/tokenizer.json",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Copyright UKP Lab / sentence-transformers contributors; int8 ONNX copy shipped by iSN-ELR-project contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "src/ossp_router/resources/emb-train-128.npy"
+precedence = "override"
+SPDX-FileCopyrightText = "Copyright 2026 iSN-ELR-project contributors"
+SPDX-License-Identifier = "Apache-2.0"
+

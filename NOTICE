@@ -13,3 +13,9 @@ content-free outcomes. It contains no model generations, model answers, gold
 answers, or AIME problem text. Third-party benchmark material retains its
 upstream license, attribution, modification notice, and distribution terms as
 described in DATA_LICENSES.md and THIRD_PARTY_NOTICES.md.
+
+The submitted router image also includes an int8 ONNX redistribution of
+sentence-transformers/all-MiniLM-L6-v2 (Apache-2.0), plus NumPy
+(BSD-3-Clause), ONNX Runtime (MIT), Hugging Face tokenizers (Apache-2.0),
+and the Debian libgomp1 runtime. File hashes and upstream URLs are in
+docs/team/04-submitted-runtime.md and THIRD_PARTY_NOTICES.md.
