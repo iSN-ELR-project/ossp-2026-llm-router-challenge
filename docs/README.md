@@ -38,3 +38,14 @@ SPDX-License-Identifier: Apache-2.0
 [`RUNTIME.md`](RUNTIME.md)를 기준으로 합니다.
 참가자 이미지는 `tools/check_runtime.py`로 공개 Train/Dev에서 미리 점검할 수
 있습니다.
+
+## 팀 노트
+
+참가 팀(iSN-ELR-project)이 실험 과정에서 쓴 메모다. 공식 규칙·제출 절차는
+위 문서가 우선이다.
+
+- [team/DECISION_PROTOCOL.md](team/DECISION_PROTOCOL.md)
+- [team/CHALLENGE-MASTER.md](team/CHALLENGE-MASTER.md)
+- [team/01-challenge-overview.md](team/01-challenge-overview.md)
+- [team/02-requirements-spec.md](team/02-requirements-spec.md)
+- [team/03-experiments-findings.md](team/03-experiments-findings.md)
